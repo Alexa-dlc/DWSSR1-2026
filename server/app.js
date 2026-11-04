@@ -19,6 +19,7 @@ import { registerViteHelper } from '#lib/vite.js'
 import indexRouter from '#routes/index.js'
 import usersRouter from '#routes/users.js'
 
+import logger from '#lib/winston.js'; 
 
 // creacion del objeto debug
 const debug = createDebug('dwssr1-2026:server') // 👆
@@ -39,7 +40,8 @@ app.set('view engine', 'hbs');
 
 registerViteHelper(hbs); // Registrando el helper de Vite para Handlebars
 
-app.use(logger('dev'));
+app.use(logger('dev'), {stream: { write: (msg) =>
+   { logger.info(msg.trim()) } }});
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
