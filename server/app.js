@@ -57,11 +57,11 @@ if (process.env.NODE_ENV === "production") {
 }
 
 // configura la carpeta de archivos estaticos
-debug("🪄Creando servidor de archivos estaticos");
+logger.info("🪄Creando servidor de archivos estaticos");
 app.use(express.static(path.join(dirname, "..", "public")));
 
 // Registrando las rutas de la aplicacion
-debug("🛣️Registrando rutas");
+logger.info("🛣️Registrando rutas");
 app.use("/", indexRouter);
 app.use("/users", usersRouter);
 
