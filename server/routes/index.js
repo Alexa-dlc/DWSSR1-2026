@@ -1,6 +1,6 @@
 // const express = require('express');
 import express from "express";
-import logge from "#lib/winston.js";
+import logger from "#lib/winston.js";
 
 const router = express.Router();
 
@@ -16,7 +16,8 @@ router.get("/", (req, res, _next) => {
 
 //rutas para pruebas de logs
 //Acceder a GET /test-logs
-indexRouter.get("/test-logs", (req, res) => {
+router.get("/test-logs", (req, res) => {
+  // Corregido: indexRouter -> router
   logger.error("Esto es un mensaje de ERROR - algo falló");
   logger.warn("Esto es un mensaje de WARN - algo podría estar mal");
   logger.info("Esto es un mensaje de INFO - operación exitosa");
@@ -37,14 +38,14 @@ indexRouter.get("/test-logs", (req, res) => {
 //rutas Rutas de prueba para eceptions y rejections
 if (process.env.NODE_ENV !== "production") {
   //RUta de prueba de ecepciones
-  indexRouter.get("/test-exception", (req, res) => {
+  router.get("/test-exception", (req, res) => {
     res.json({ message: "Excepcion lanzada. Revisa logs/exceptions.log" });
     setTimeout(() => {
       throw new Error("Excepcion de prueba");
     }, 100);
   });
   //prueba de una rejection
-  indexRouter.get("/test-rejection", (req, res) => {
+  router.get("/test-rejection", (req, res) => {
     res.json({ message: "Promesa rechazada. Revisa logs/rejections.log" });
     //Promesa rechazada sin catch
     Promise.reject(new Error("Promesa rechazada de prueba sin catch"));
@@ -52,4 +53,4 @@ if (process.env.NODE_ENV !== "production") {
 }
 
 //module.exports = router;
-export default indexRouter;
+export default router;

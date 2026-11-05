@@ -26,6 +26,7 @@
     "cookie-parser": "~1.4.4",
     "debug": "~2.6.9",
     "express": "~4.16.1",
+    "express-handlebars": "^9.0.4",
     "hbs": "~4.0.4",
     "http-errors": "~1.6.3",
     "morgan": "~1.9.1",
@@ -35,7 +36,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "concurrently": "^10.0.5",
-    "eslint": "^8.57.1",
+    "eslint": "^9.39.5",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",

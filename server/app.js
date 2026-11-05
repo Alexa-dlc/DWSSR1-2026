@@ -7,14 +7,15 @@ import path from "node:path";
 // Importar modulos para el manejo de cookies
 import cookieParser from "cookie-parser";
 // Importar modulos para el manejo de logs
-import logger from "morgan";
+import morgan from "morgan";
 // Importando biblioteca de debug
 //import createDebug from 'debug' // 👈
 // Import para crear Dirname
 import { fileURLToPath } from "node:url";
 // importando el template engine Handlebars
 import hbs from "hbs";
-import { registerViteHelper } from "#lib/vite.js";
+//Importando la funcion de configuracion de Hbs
+import configureHandlebars from "#lib/handlebars.js";
 // Importar las rutas de la aplicacion
 import indexRouter from "#routes/index.js";
 import usersRouter from "#routes/users.js";
@@ -34,19 +35,18 @@ const dirname = path.dirname(filename);
 logger.info("🪄Creando backend");
 const app = express();
 
-// Configura el motor de vistas
-app.set("views", path.join(dirname, "views"));
-app.set("view engine", "hbs");
+// Configura el motor de vistas hbs
+configureHandlebars(app, hbs); // Configurando Handlebars
 
-registerViteHelper(hbs); // Registrando el helper de Vite para Handlebars
-
-app.use(morgan("dev"), {
-  stream: {
-    write: (msg) => {
-      logger.info(msg.trim());
+app.use(
+  morgan("dev", {
+    stream: {
+      write: (msg) => {
+        logger.info(msg.trim());
+      },
     },
-  },
-});
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
