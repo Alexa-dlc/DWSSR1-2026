@@ -18,8 +18,10 @@
     "lint:all": "npm run lint:back && npm run lint:front && npm run lint:config",
     "lint:fix": "eslint --fix \"server/**/*.js\" \"src/**/*.js\" \"vite.config.js\"",
     "format": "prettier --write \"server/**/*.js\" \"src/**/*.js\" \"vite.config.js\" \".eslintrc.cjs\"",
-    "format:check": "prettier --check\"server/**/*.js\" \"src/**/*.js\" \"vite.config.js\" \".eslintrc.cjs\"",
-    "clean:logs": "rm -rf ./server/logs/*.log"
+    "format:check": "prettier --check \"server/**/*.js\" \"src/**/*.js\" \"vite.config.js\" \".eslintrc.cjs\"",
+    "clean:logs": "rm -rf ./server/logs/*.log",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.64.6",
@@ -42,8 +44,10 @@
     "eslint-plugin-import": "^2.32.0",
     "nodemon": "^3.1.14",
     "prettier": "^3.6.2",
+    "supertest": "^7.3.2",
     "tailwindcss": "^4.3.3",
-    "vite": "^5.4.21"
+    "vite": "^5.4.21",
+    "vitest": "^3.2.7"
   },
   "imports": {
     "#server/*": "./server/*",
