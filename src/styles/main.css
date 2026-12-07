@@ -5,6 +5,9 @@ las vistas de nuestra app
 */
 @source "../../server/views/**/*.hbs";
 
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark, cupcake;
+}
 /* 
 body{
     padding: 50px;

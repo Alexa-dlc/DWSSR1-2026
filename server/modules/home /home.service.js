@@ -1,5 +1,3 @@
-export default function getHomeViewModel () {
-    return {
-        title: "Awesome Title",
-    };
+export function getHomeViewModel() {
+  return { title: "✍️ ProjNotes" };
 }
