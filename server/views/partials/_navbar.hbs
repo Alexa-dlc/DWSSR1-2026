@@ -1,0 +1,91 @@
+<!-- Barra de navegación -->
+<nav class="navbar bg-primary text-primary-content shadow-md">
+  <!-- Logo y título -->
+  <div class="navbar-start">
+    <div class="flex-none lg:hidden">
+      <!-- Menu de Hamburguesa -->
+      <label for="mobile-drawer" aria-label="open sidebar" class="btn btn-square btn-ghost">
+        <!-- Icono de menú hamburguesa -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          class="inline-block h-6 w-6 stroke-current"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          ></path>
+        </svg>
+      </label>
+    </div>
+    <a href="/" class="btn btn-ghost gap-2">
+      <img src="/favicon-32x32.png" alt="Logo" class="h-8 w-8" />
+      <span class="text-xl font-bold tracking-wide">DWSSR</span>
+    </a>
+  </div>
+  <!-- Menú de navegación -->
+  <div class="navbar-end hidden lg:flex">
+    <!-- Aquí irían los enlaces de navegación, dropdowns, etc. -->
+    <ul class="menu menu-horizontal px-1 gap-1">
+      <!-- Inicio -->
+      <li>
+        <a href="#" class="hover:text-white font-medium flex items-center gap-2">
+          <span>Inicio</span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 19 19">
+            <path
+              d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"
+            />
+          </svg>
+        </a>
+      </li>
+      <!-- Proyectos -->
+      <li>
+        <div class="dropdown">
+          <a>
+            <span>Proyectos</span>
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" d="..." clip-rule="evenodd" />
+              <path d="..." />
+            </svg>
+          </a>
+          <!-- Sub menus -->
+          <ul>
+            <li>
+              <a href="#" class="flex items-center gap-2">
+                <svg>
+                  <path />
+                </svg>
+                <span>Listas</span>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="flex items-center gap-2">
+                <svg>
+                  <path />
+                </svg>
+                <span>Crear</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </li>
+      <li>TODO 3</li>
+      <!-- Acerca de -->
+      <li>
+        <a href="#" class="hover:text-white font-medium flex items-center gap-2">
+          <span>Acerca de</span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              fill-rule="evenodd"
+              d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 0 1 .67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 1 1-.671-1.34l.041-.022ZM12 9a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
