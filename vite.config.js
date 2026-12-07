@@ -34,6 +34,10 @@ export default defineConfig({
     port: 5173,
     // Rigidez del puerto
     strictPort: true,
+    // ¡NUEVO! Habilitando CORS para permitir peticiones desde Express
+    cors: {
+      origin: "*"
+    }
   },
   // Configurando el Build
   build: {

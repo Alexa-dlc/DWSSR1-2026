@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{title}}</title>
+    
+    <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
+    
+    <!-- Carga de scripts y estilos -->
+    {{!-- Carga de scripts con el helper --}}
+    {{{viteAssets}}}
 </head>
 <body>
-    
-    <!-- Aquí Handlebars insertará el contenido de index.hbs o error.hbs -->
     {{{body}}}
-
 </body>
 </html>

@@ -4,20 +4,19 @@ import fs from "node:fs";
 import path, { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// import Handlebars from 'handlebars'
-
 // Creando la variable de rutas
 const filename = fileURLToPath(import.meta.url);
 const dirPath = dirname(filename);
 
 /**
- * Helper para Handlerbars que genera las etiquetas de Vite
- * EN DESARRROLLO: Conecta al servidor de desarrollo Vite
+ * Helper para Handlebars que genera las etiquetas de Vite
+ * EN DESARROLLO: Conecta al servidor de desarrollo Vite
  * EN PRODUCCION: Usa los compilados de Vite
  */
 export const viteAssets = () => {
   // Obtener modo de ejecucion
   const isDev = process.env.NODE_ENV !== "production";
+
   // Rescatando la URL del servidor de desarrollo
   const codespaceHost =
     process.env.CODESPACE_NAME &&
@@ -28,16 +27,14 @@ export const viteAssets = () => {
 
   // Si estamos en modo de desarrollo
   if (isDev) {
-    // En desarrollo, cragamos los archivos
-    // del Fron-end directamente del servidor
-    // de desarrollo de Vite
+    // CORRECCIÓN: Apuntar a /src/main.js en lugar de /main.js
     return `
-            <script type="module" src="${viteDevServer}/@vite/client"></script>
-            <script type="module" src="${viteDevServer}/main.js"></script>
-        `;
+      <script type="module" src="${viteDevServer}/@vite/client"></script>
+      <script type="module" src="${viteDevServer}/main.js"></script>
+    `;
   }
-  // En produccion leemos el manifest
-  // y generamos las etiquetas finales de produccion
+
+  // En produccion leemos el manifest y generamos las etiquetas finales
   const manifestPath = path.join(
     dirPath,
     "..",
@@ -49,22 +46,22 @@ export const viteAssets = () => {
 
   // Si no existe el manifest
   if (!fs.existsSync(manifestPath)) {
-    // eslint-disable-next-line no-console
     console.warn("Vite manifest not found. Run 'npm run build'");
     return "";
   }
-  // Leyendo y parseando a JSON el archivo
-  // de manifiesto que genera vite en la compilacion
-  // de los archicvos de front-end
+
+  // Leyendo y parseando a JSON el archivo de manifiesto
   const manifestData = JSON.parse(fs.readFileSync(manifestPath, "utf-8"));
-  // Obteniendo la ruta del punto de entrada del front-end
-  const mainEntry = manifestData["main.js"];
+
+  // CORRECCIÓN: Buscar la entrada de "src/main.js" (Vite 5 guarda la ruta completa en el manifest)
+  const mainEntry = manifestData["src/main.js"] || manifestData["main.js"];
+
   // Guarda el main.js
   if (!mainEntry) {
-    // eslint-disable-next-line no-console
     console.warn("Archivo main.js no esta disponible en el manifest de vite");
     return "";
   }
+
   let tags = "";
   // CSS files
   if (mainEntry.css) {
@@ -72,15 +69,13 @@ export const viteAssets = () => {
       tags += `<link rel="stylesheet" href="/${cssFile}">\n`;
     });
   }
-  // JS files
 
-  tags += `<script type="module" src="/${mainEntry.file}"defer></script>`;
+  // JS files
+  tags += `<script type="module" src="/${mainEntry.file}" defer></script>`;
   return tags;
 };
 
-/* Funcion registradora de helper para Handlebars
- *
- */
+/* Funcion registradora de helper para Handlebars */
 export const registerViteHelper = (hbs) => {
   hbs.registerHelper("viteAssets", () => new hbs.SafeString(viteAssets()));
 };

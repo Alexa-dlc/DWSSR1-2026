@@ -7,7 +7,7 @@
     "prestart": "npm run build",
     "start": "NODE_ENV=production node ./server/bin/www.js",
     "dev": "NODE_ENV=development PORT=3001 DEBUG=dwssr1-2026:* nodemon --watch server --ext js,mjs,cjs,json ./server/bin/www.js",
-    "dev:vite": "vite",
+    "dev:vite": "vite --host",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:vite\"",
     "build": "vite build",
     "preview": "npm run build && vite start",
